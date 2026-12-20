@@ -1,0 +1,19 @@
+name: Browser smoke tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install test dependency
+        run: python3 -m pip install playwright==1.66.1
+      - name: Run browser scenarios using preinstalled Google Chrome
+        run: python3 scripts/browser_smoke.py
